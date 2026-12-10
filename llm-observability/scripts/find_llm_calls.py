@@ -94,7 +94,7 @@ def scan(root):
         hits = []
         for lineno, line in enumerate(text.splitlines(), 1):
             stripped = line.strip()
-            if stripped.startswith(("#", "//", "*", "/*")) and "http" not in stripped:
+            if stripped.startswith(("#", "//", "*", "/*")):
                 continue
             for name, rx in CALL_RES:
                 if rx.search(line):
