@@ -3,7 +3,7 @@ import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "llm-observability", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "skills", "llm-observability", "scripts"))
 from find_llm_calls import scan
 
 SAMPLE = os.path.join(ROOT, "examples", "sample-app")

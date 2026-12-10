@@ -31,44 +31,57 @@ The skill uses the OpenTelemetry GenAI semantic conventions, so the backend stay
 
 ## Install
 
-**Claude Code: personal, all projects**
+**Claude Code: plugin, all projects (recommended)**
+```
+/plugin marketplace add teslat/llm-observability
+/plugin install llm-observability@llm-observability
+```
+Update later with `/plugin marketplace update llm-observability`.
+
+**Claude Code: manual copy, all projects**
 ```bash
 git clone https://github.com/teslat/llm-observability.git
 mkdir -p ~/.claude/skills
-cp -r llm-observability/llm-observability ~/.claude/skills/
+cp -r llm-observability/skills/llm-observability ~/.claude/skills/
 ```
 
 **Claude Code: one project, shared with the team**
 ```bash
 mkdir -p .claude/skills
-cp -r llm-observability/llm-observability .claude/skills/
+cp -r llm-observability/skills/llm-observability .claude/skills/
 git add .claude/skills/llm-observability
 ```
 
 **Claude app (claude.ai / desktop)**
-1. Download `llm-observability.zip` from the [Releases](https://github.com/teslat/llm-observability/releases) page. The zip has the `llm-observability` folder at its root.
+1. Download `llm-observability.zip` from the [Releases](https://github.com/teslat/llm-observability/releases) page. The zip has the `llm-observability` folder (from `skills/`) at its root.
 2. Go to **Customize → Skills → + → Create skill → Upload a skill** and select the zip. Code execution must be on.
 
 ## What's inside
 
 ```
-llm-observability/
-├── SKILL.md                         # workflow Claude follows
-├── scripts/find_llm_calls.py        # call-site scanner (Python 3.8+, no dependencies)
+.claude-plugin/                          # plugin + marketplace manifests
+skills/llm-observability/
+├── SKILL.md                             # workflow Claude follows
+├── scripts/find_llm_calls.py            # call-site scanner (Python 3.8+, no dependencies)
 ├── references/
-│   ├── tiers-and-signals.md         # 3 tiers, first 6 signals, rollout phases
-│   ├── tagging-schema.json          # attributes for every LLM span
-│   ├── instrumentation-python.md    # wrapper template
-│   ├── instrumentation-laravel.md   # wrapper template
-│   ├── slo-template.md              # alert/SLO table + runbook minimum
-│   └── checklist.md                 # scoring checklist
-└── assets/report-template.md        # report structure
+│   ├── tiers-and-signals.md             # 3 tiers, first 6 signals, rollout phases
+│   ├── tagging-schema.json              # attributes for every LLM span
+│   ├── instrumentation-python.md        # wrapper template
+│   ├── instrumentation-laravel.md       # wrapper template
+│   ├── slo-template.md                  # alert/SLO table + runbook minimum
+│   └── checklist.md                     # scoring checklist
+└── assets/report-template.md            # report structure
 ```
 
 You can also run the scanner on its own:
 ```bash
-python3 llm-observability/scripts/find_llm_calls.py path/to/repo           # Markdown table
-python3 llm-observability/scripts/find_llm_calls.py path/to/repo --format json
+python3 skills/llm-observability/scripts/find_llm_calls.py path/to/repo           # Markdown table
+python3 skills/llm-observability/scripts/find_llm_calls.py path/to/repo --format json
+```
+
+After changing the scanner, run its test (checks the hits in `examples/sample-app`):
+```bash
+python3 tests/test_find_llm_calls.py
 ```
 
 ## Limits
