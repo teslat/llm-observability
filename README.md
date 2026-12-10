@@ -93,6 +93,14 @@ After changing the scanner or a manifest, run the test (checks the hits in `exam
 python3 tests/test_find_llm_calls.py
 ```
 
+To release: bump `version` in every manifest (the test checks they match), push, then build the Claude app zip with `llm-observability/` at its root and attach it:
+```bash
+rm -rf dist && mkdir -p dist/stage/llm-observability
+cp -R skills/llm-observability/. LICENSE dist/stage/llm-observability/
+(cd dist/stage && zip -qrX ../llm-observability.zip llm-observability -x '*/__pycache__/*' '*.DS_Store')
+gh release create vX.Y.Z dist/llm-observability.zip --title vX.Y.Z --notes "..."
+```
+
 ## Limits
 
 - **Call-site detection is a heuristic.** It can miss calls made through an internal gateway or a wrapper with a custom name, and the agent is told to look for those. It can also flag unrelated methods, which the agent is told to drop.

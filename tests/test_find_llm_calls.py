@@ -19,13 +19,13 @@ assert found == [
 ], found
 print("ok")
 
-# Every engine's manifest must agree on name and version, so a bump can't miss one.
+# Every engine's manifest must agree on name, version and description, so an edit can't miss one.
 import json
 MANIFESTS = [
     "plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
     ".cursor-plugin/plugin.json", ".plugin/plugin.json", "gemini-extension.json",
 ]
-ids = {m: (d["name"], d["version"]) for m in MANIFESTS
+ids = {m: (d["name"], d["version"], d["description"]) for m in MANIFESTS
        for d in [json.load(open(os.path.join(ROOT, m)))]}
 assert len(set(ids.values())) == 1, ids
 print("manifests ok")
