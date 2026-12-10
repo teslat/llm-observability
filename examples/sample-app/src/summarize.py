@@ -19,3 +19,4 @@ def summarize_invoice(invoice_text: str, customer_email: str) -> str:
             messages=[{"role": "user", "content": f"Summarize this invoice:\n{invoice_text}"}],
         )
     return resp.choices[0].message.content
+# old: client.chat.completions.create(model="gpt-4") see https://api.openai.com/docs
