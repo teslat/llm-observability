@@ -27,6 +27,8 @@ Run the scanner from the repository root:
 python3 <skill-dir>/scripts/find_llm_calls.py . --format md
 ```
 
+`<skill-dir>` is the folder that holds this SKILL.md. If your tool didn't say where that is, look under its plugin or extension folder (for Gemini CLI: `~/.gemini/extensions/llm-observability/skills/llm-observability`).
+
 It lists call sites for common SDKs in Python, PHP and JS/TS, and flags whether each file already has OpenTelemetry and which recommended tags are present. It's a heuristic:
 - Open each hit and drop false positives (a method that happens to be named `create`, a test mock).
 - Look for what it can't see: an internal gateway or proxy service, raw HTTP clients built in another module, queue workers that call the model. Search for the provider hostnames and for the project's own wrapper names.

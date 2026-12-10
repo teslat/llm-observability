@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "llm-observability",
+  "version": "1.0.3",
+  "description": "Audit and instrument LLM features with a decisions-first observability model (OpenTelemetry GenAI conventions, per-feature and per-tenant tagging, SLO templates).",
+  "author": {
+    "name": "Muhammad Fathy Elbermawy"
+  },
+  "homepage": "https://github.com/teslat/llm-observability",
+  "repository": "https://github.com/teslat/llm-observability",
+  "license": "MIT"
+}

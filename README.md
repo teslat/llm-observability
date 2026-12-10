@@ -1,8 +1,8 @@
-# llm-observability: a Claude skill
+# llm-observability: an AI agent skill
 
 **Audit and instrument the LLM features in your codebase, starting from decisions, not metrics.**
 
-Give Claude this skill and ask something like *"add observability to our LLM calls"* or *"why can't we tell which AI feature is costing us money?"*. Claude will then:
+Give your AI coding agent this skill (Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity and other Agent Skills tools) and ask something like *"add observability to our LLM calls"* or *"why can't we tell which AI feature is costing us money?"*. The agent will then:
 
 1. **Find every LLM call site** in Python, PHP/Laravel and JS/TS. It covers OpenAI, Anthropic, Gemini, Bedrock, LiteLLM, LangChain, the Vercel AI SDK, openai-php, Prism and raw HTTP.
 2. **Check each one** for tags (feature, tenant, prompt version, model), silent fallbacks and PII in logs.
@@ -31,12 +31,20 @@ The skill uses the OpenTelemetry GenAI semantic conventions, so the backend stay
 
 ## Install
 
-**Claude Code: plugin, all projects (recommended)**
-```
-/plugin marketplace add teslat/llm-observability
-/plugin install llm-observability@llm-observability
-```
-Update later with `/plugin marketplace update llm-observability`.
+One skill folder (`skills/llm-observability/`) serves every tool. Each tool gets only a small manifest pointing at it.
+
+| Tool | Install (all projects) |
+|---|---|
+| Claude Code | `/plugin marketplace add teslat/llm-observability` then `/plugin install llm-observability@llm-observability` |
+| Codex CLI | `codex plugin marketplace add teslat/llm-observability` then `codex plugin add llm-observability@llm-observability` |
+| Gemini CLI | `gemini extensions install https://github.com/teslat/llm-observability` |
+| Antigravity CLI | `agy plugin install https://github.com/teslat/llm-observability` |
+| Cursor | Install the plugin from `https://github.com/teslat/llm-observability` (manifest in `.cursor-plugin/`) |
+| GitHub Copilot CLI | `git clone https://github.com/teslat/llm-observability.git` then `copilot --plugin-dir llm-observability` |
+| omp, Muse, ZCode | Add `teslat/llm-observability` as a marketplace; they read the Claude manifests |
+| Any other Agent Skills tool | Copy `skills/llm-observability/` into the tool's skills folder |
+
+Tested: Claude Code (`claude plugin validate`) and Gemini CLI 0.22 (install + context load). The Codex, Cursor, Copilot and Antigravity manifests follow the layout of [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) but have not been installed here; please open an issue if one fails. On Gemini CLI versions without native skills, SKILL.md loads as background context instead of on demand.
 
 **Claude Code: manual copy, all projects**
 ```bash
@@ -59,9 +67,10 @@ git add .claude/skills/llm-observability
 ## What's inside
 
 ```
-.claude-plugin/                          # plugin + marketplace manifests
+plugin.json, gemini-extension.json      # Antigravity and Gemini CLI manifests
+.claude-plugin/ .codex-plugin/ .agents/ .cursor-plugin/ .plugin/   # per-tool manifests
 skills/llm-observability/
-├── SKILL.md                             # workflow Claude follows
+├── SKILL.md                             # workflow the agent follows
 ├── scripts/find_llm_calls.py            # call-site scanner (Python 3.8+, no dependencies)
 ├── references/
 │   ├── tiers-and-signals.md             # 3 tiers, first 6 signals, rollout phases
@@ -79,14 +88,14 @@ python3 skills/llm-observability/scripts/find_llm_calls.py path/to/repo         
 python3 skills/llm-observability/scripts/find_llm_calls.py path/to/repo --format json
 ```
 
-After changing the scanner, run its test (checks the hits in `examples/sample-app`):
+After changing the scanner or a manifest, run the test (checks the hits in `examples/sample-app`, and that every manifest has the same name and version):
 ```bash
 python3 tests/test_find_llm_calls.py
 ```
 
 ## Limits
 
-- **Call-site detection is a heuristic.** It can miss calls made through an internal gateway or a wrapper with a custom name, and Claude is told to look for those. It can also flag unrelated methods, which Claude is told to drop.
+- **Call-site detection is a heuristic.** It can miss calls made through an internal gateway or a wrapper with a custom name, and the agent is told to look for those. It can also flag unrelated methods, which the agent is told to drop.
 - **The GenAI conventions are still marked Development.** Attribute names can change between OpenTelemetry versions, and the skill checks which ones your installed packages use.
 - **Thresholds are left blank on purpose.** Set them from your own baseline.
 

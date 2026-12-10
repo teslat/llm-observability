@@ -1,0 +1,13 @@
+{
+  "name": "llm-observability",
+  "owner": {
+    "name": "Muhammad Fathy Elbermawy"
+  },
+  "plugins": [
+    {
+      "name": "llm-observability",
+      "source": "./",
+      "description": "Audit and instrument LLM features with a decisions-first observability model (OpenTelemetry GenAI conventions, per-feature and per-tenant tagging, SLO templates)."
+    }
+  ]
+}
